@@ -1,6 +1,6 @@
 # Optimization Portfolio: Linear and Integer Programming in Python
 
-Seven worked operations-research case studies, built while relearning the material from my applied math degree (Washington State University, 2023, operations research focus). Each notebook states a planning problem in plain language, writes the mathematical model, solves it with [PuLP](https://coin-or.github.io/pulp/) (CBC solver), and interprets the results the way a decision-maker would use them: what to do, what it's worth, and when the answer would change.
+Eight worked operations-research case studies, built while relearning the material from my applied math degree (Washington State University, 2023, operations research focus). Each notebook states a planning problem in plain language, writes the mathematical model, solves it with [PuLP](https://coin-or.github.io/pulp/) (CBC solver), and interprets the results the way a decision-maker would use them: what to do, what it's worth, and when the answer would change.
 
 Most problems were also solved by hand (simplex, dual simplex, branch-and-bound) and the notebooks check that work against the solver. All data is made up for practice.
 
@@ -15,6 +15,7 @@ Most problems were also solved by hand (simplex, dual simplex, branch-and-bound)
 | 05 | [Staffing](05_staffing.ipynb) | Fewest analysts to cover daily demand with 5-on/2-off shifts | Start-day variables, wraparound constraints, IP vs LP | 10 analysts (LP says 9.67; proven minimum from 46 analyst-days ÷ 5) |
 | 06 | [Multi-period production](06_multi_period.ipynb) | Four-week build plan with capacity limits, rising unit cost and holding cost | Inventory balance constraints, marginal cost of demand and capacity | \$37,480; an extra unit of week-4 capacity saves \$7 |
 | 07 | [Network flows](07_network_flows.ipynb) | Fastest convoy route and maximum convoys/day through a road network | Shortest path, max flow, max-flow min-cut, upgrade analysis | 13 hours; 14 convoys/day; two minimum cuts mean single-road upgrades are wasted, both together give 15 |
+| 08 | [Lot sizing and capacity](08_lot_sizing_and_capacity.ipynb) | When to order parts and set up production, trading order fees against holding cost, with and without a weekly capacity limit | Lot-sizing MIP, big-M setup links, LP relaxation and integrality gap, capacity sweep | \$130 vs \$200 for lot-for-lot (35% cheaper); LP bound \$98; capacity worth most when it removes a setup, no value past 65/week |
 
 ## Running the notebooks
 
@@ -30,7 +31,7 @@ PuLP 4.x changed its variable API, so these notebooks pin version 3.x. If a `low
 
 - Formulating LPs, IPs and MIPs from a business description (decision variables, objective, constraints, logical and fixed-cost constraints with binary variables)
 - Sensitivity analysis: shadow prices, reduced costs, ranging, complementary slackness, verified by re-solving
-- Recognizing when the LP relaxation is already integer (transportation, assignment, network flow) and when integer programming is required (staffing, fixed costs)
+- Recognizing when the LP relaxation is already integer (transportation, assignment, network flow) and when integer programming is required (staffing, fixed costs, setups), and keeping big-M constraints tight so the relaxation stays strong
 - Translating solver output back into the simplex tableau and into plain-language recommendations
 - Python: PuLP, SciPy `linprog`, pandas
 
